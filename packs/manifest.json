@@ -1,0 +1,61 @@
+{
+  "version": "70d2ea87",
+  "bounds": [
+    6.69,
+    46.15,
+    6.89,
+    46.245
+  ],
+  "packs": [
+    {
+      "id": "ski",
+      "label": "Ski runs and lifts",
+      "gzip": true,
+      "kind": "json",
+      "required": true,
+      "file": "ski.d53fc705.json",
+      "bytes": 209638,
+      "rawBytes": 832131
+    },
+    {
+      "id": "glyphs",
+      "label": "Map labels",
+      "gzip": true,
+      "kind": "tilepack",
+      "required": true,
+      "file": "glyphs.7562cd02.tpk",
+      "bytes": 708657,
+      "rawBytes": 1565862
+    },
+    {
+      "id": "basemap",
+      "label": "Base map",
+      "gzip": true,
+      "kind": "tilepack",
+      "required": true,
+      "file": "basemap.dbe8c3ad.tpk",
+      "bytes": 8083835,
+      "rawBytes": 11600698
+    },
+    {
+      "id": "terrain",
+      "label": "3D terrain",
+      "gzip": false,
+      "kind": "tilepack",
+      "required": true,
+      "file": "terrain.acd66769.tpk",
+      "bytes": 15387239,
+      "rawBytes": 15387239
+    },
+    {
+      "id": "satellite",
+      "label": "Aerial photos",
+      "gzip": false,
+      "kind": "tilepack",
+      "required": false,
+      "file": "satellite.9814bd8b.tpk",
+      "bytes": 6250927,
+      "rawBytes": 6250927
+    }
+  ]
+}
