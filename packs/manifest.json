@@ -1,5 +1,5 @@
 {
-  "version": "70d2ea87",
+  "version": "f5e39fa1",
   "bounds": [
     6.69,
     46.15,
@@ -43,9 +43,19 @@
       "gzip": false,
       "kind": "tilepack",
       "required": true,
-      "file": "terrain.acd66769.tpk",
-      "bytes": 15387239,
-      "rawBytes": 15387239
+      "file": "terrain.bfe954be.tpk",
+      "bytes": 26142701,
+      "rawBytes": 26142701
+    },
+    {
+      "id": "relief",
+      "label": "Snow relief",
+      "gzip": false,
+      "kind": "tilepack",
+      "required": true,
+      "file": "relief.f8dd95db.tpk",
+      "bytes": 4805713,
+      "rawBytes": 4805713
     },
     {
       "id": "satellite",

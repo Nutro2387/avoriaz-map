@@ -24,6 +24,12 @@ The OpenStreetMap data in this extract is available under ODbL 1.0. The OpenMapT
 
 Mapterhorn distributes lossless Terrarium tiles built from multiple open elevation datasets, each with its own licence. [Mapterhorn underlying sources, copyright notices and licences](https://mapterhorn.com/attribution/) · [Machine-readable source attribution](https://download.mapterhorn.com/attribution.json)
 
+## Snow relief
+
+<a href='https://mapterhorn.com/attribution'>© Mapterhorn</a>
+
+Winter shading derived from Mapterhorn elevation data, including IGN and swisstopo. [Mapterhorn source credits and licences](https://mapterhorn.com/attribution/)
+
 ## Aerial photos
 
 © IGN – BD ORTHO® / Géoplateforme (Licence Ouverte / Etalab 2.0) · © swisstopo (SWISSIMAGE) · © OpenStreetMap contributors (ODbL 1.0, border geometry)

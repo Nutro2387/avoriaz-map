@@ -1,9 +1,9 @@
 /* global self, caches, clients */
-const SHELL = {"version":"97e89ba9d066","files":["./",".nojekyll","assets/index-BP26TBSI.js","assets/index-C6RbOY2i.css","assets/map-CIDszGGr.js","assets/map-CwQtpXtO.css","assets/maplibre-gl-worker-Cz3vIE41.mjs","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","manifest.webmanifest"]} || null;
+const SHELL = {"version":"3b3b9e188c92","files":["./","assets/contour-worker-DdgZpiud.js","assets/index-C_4pR8OW.js","assets/index-DGN87dr6.css","assets/map-CwQtpXtO.css","assets/map-DSEjQiDX.js","assets/maplibre-gl-worker-Cz3vIE41.mjs","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","manifest.webmanifest"],"sha256":{"assets/contour-worker-DdgZpiud.js":"ZcbOS5nTkiCB0+waYAImJU2sqFTZ8AUMeL7+6DRoufw=","assets/index-C_4pR8OW.js":"LEs/2UTRDJ01sD9PUxb+ADK45tah4JTxwyuptQnkKMM=","assets/index-DGN87dr6.css":"EkHasShvmH8rkgrVHt9cYZLeb1zHhw3GMJGc7wRxLYI=","assets/map-CwQtpXtO.css":"Kbh+InL9weBGEPgZZ6+sG4NHJw/dB6S8KuUjErNPGik=","assets/map-DSEjQiDX.js":"Z107eZzmBbpY8yxYAha1NQznc2ZX4JFnKaDtMmTCoM8=","assets/maplibre-gl-worker-Cz3vIE41.mjs":"FFMa/tDZFu4RrjPWviVaDtgV5wX0IVz3v3QshxKQ+FA=","icons/apple-touch-icon.png":"GgvAyeTP+z2nqjpsT1BtHj+ZWMOsNLC6itn4Xo2+HPY=","icons/icon-192.png":"CvRkHTYEVYB90a8rwrybjZSDQpBV3FReGTANmVqn8KM=","icons/icon-512.png":"Qup1xlnz+vkcXjcY0f3vm4rTNSruzMHZfbj4yonhY1A=","icons/icon-maskable-512.png":"3y8sCO/Nz9pPV5/f6E8TpUWBTWPelZVbbFwKgt6dmJs=","icons/icon.svg":"lo07nu/kiN2yMjev94NR3eL2yBCxnu+Db/i1fiT3RWA=","./":"zizAPcpKkc+bJVkZ6OVYiOuutQF0/IhFMMLI9z7FIKc=","manifest.webmanifest":"RUhQ4vuJ4eq2B/ZwUU2JyJgGgn73KfNKllx0p5XL7ss="}} || null;
 const scope = self.registration.scope;
 const shellPrefix = `avoriaz-shell:${scope}:`;
 const shellCache = SHELL ? shellPrefix + SHELL.version : null;
-const shellUrls = new Set(SHELL?.files.map((file) => new URL(file, scope).href));
+const shellUrls = new Map(SHELL?.files.map((file) => [new URL(file, scope).href, SHELL.sha256[file]]));
 const packsPath = new URL('packs/', scope).pathname;
 const indexPath = new URL('index.html', scope).pathname;
 const rootPath = new URL(scope).pathname;
@@ -19,7 +19,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     if (SHELL) {
       const cache = await caches.open(shellCache);
-      await cache.addAll([...shellUrls].map((url) => new Request(url, { cache: 'reload' })));
+      await cache.addAll([...shellUrls.keys()].map((url) => new Request(url, { cache: 'reload' })));
       // A deploy (or a stale CDN node) can hand us a page from another version than this sw.js.
       // Never install a page that needs scripts this shell does not hold: offline it would open blank.
       const page = await cache.match(scope);
@@ -49,6 +49,30 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// Storage pressure can evict individual files. Only restore missing files belonging to
+// this exact version. An HTML fallback or a newer deployment must never replace them.
+async function repairFiles(cache, missing) {
+  const ctl = new AbortController();
+  const timeout = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const restored = await Promise.all(missing.map(async url => {
+      try {
+        const res = await fetch(url, { cache: 'reload', redirect: 'error', signal: ctl.signal });
+        if (res.status !== 200) return false;
+        const digest = await crypto.subtle.digest('SHA-256', await res.clone().arrayBuffer());
+        if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== shellUrls.get(url)) return false;
+        await cache.put(url, res);
+        return true;
+      } catch {
+        return false;
+      }
+    }));
+    return restored.every(Boolean);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 self.addEventListener('message', (event) => {
   const port = event.ports[0];
   if (event.data?.type !== 'CHECK_SHELL' || !port) return;
@@ -58,7 +82,8 @@ self.addEventListener('message', (event) => {
       try {
         const cache = await caches.open(shellCache);
         const keys = new Set((await cache.keys()).map((request) => request.url));
-        cached = [...shellUrls].every((url) => keys.has(url));
+        const missing = [...shellUrls.keys()].filter(url => !keys.has(url));
+        cached = missing.length === 0 || (event.data.repair === true && await repairFiles(cache, missing));
       } catch {
         // The page should know when the shell is unavailable.
       }
