@@ -1,5 +1,5 @@
 /* global self, caches, clients */
-const SHELL = {"version":"3b3b9e188c92","files":["./","assets/contour-worker-DdgZpiud.js","assets/index-C_4pR8OW.js","assets/index-DGN87dr6.css","assets/map-CwQtpXtO.css","assets/map-DSEjQiDX.js","assets/maplibre-gl-worker-Cz3vIE41.mjs","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","manifest.webmanifest"],"sha256":{"assets/contour-worker-DdgZpiud.js":"ZcbOS5nTkiCB0+waYAImJU2sqFTZ8AUMeL7+6DRoufw=","assets/index-C_4pR8OW.js":"LEs/2UTRDJ01sD9PUxb+ADK45tah4JTxwyuptQnkKMM=","assets/index-DGN87dr6.css":"EkHasShvmH8rkgrVHt9cYZLeb1zHhw3GMJGc7wRxLYI=","assets/map-CwQtpXtO.css":"Kbh+InL9weBGEPgZZ6+sG4NHJw/dB6S8KuUjErNPGik=","assets/map-DSEjQiDX.js":"Z107eZzmBbpY8yxYAha1NQznc2ZX4JFnKaDtMmTCoM8=","assets/maplibre-gl-worker-Cz3vIE41.mjs":"FFMa/tDZFu4RrjPWviVaDtgV5wX0IVz3v3QshxKQ+FA=","icons/apple-touch-icon.png":"GgvAyeTP+z2nqjpsT1BtHj+ZWMOsNLC6itn4Xo2+HPY=","icons/icon-192.png":"CvRkHTYEVYB90a8rwrybjZSDQpBV3FReGTANmVqn8KM=","icons/icon-512.png":"Qup1xlnz+vkcXjcY0f3vm4rTNSruzMHZfbj4yonhY1A=","icons/icon-maskable-512.png":"3y8sCO/Nz9pPV5/f6E8TpUWBTWPelZVbbFwKgt6dmJs=","icons/icon.svg":"lo07nu/kiN2yMjev94NR3eL2yBCxnu+Db/i1fiT3RWA=","./":"zizAPcpKkc+bJVkZ6OVYiOuutQF0/IhFMMLI9z7FIKc=","manifest.webmanifest":"RUhQ4vuJ4eq2B/ZwUU2JyJgGgn73KfNKllx0p5XL7ss="}} || null;
+const SHELL = {"version":"2fbb9dd6ceae","files":["./","assets/contour-worker-DdgZpiud.js","assets/index-Ch1-7c2_.js","assets/index-DhRDmfA3.css","assets/map-BbTB57bS.js","assets/map-CwQtpXtO.css","assets/maplibre-gl-worker-Cz3vIE41.mjs","assets/routing-uJnRqcia.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","manifest.webmanifest"],"sha256":{"assets/contour-worker-DdgZpiud.js":"ZcbOS5nTkiCB0+waYAImJU2sqFTZ8AUMeL7+6DRoufw=","assets/index-Ch1-7c2_.js":"/vCOJz2joiNcxrxau0Byx58KRe8rx49k4Md8mxxV1d0=","assets/index-DhRDmfA3.css":"LnJ0kkCLV7/R1NhLU2q67twkuHWunFaILx1fHfr/WvQ=","assets/map-BbTB57bS.js":"CFtI3KHHIevgWzh9QnH5eg9C8u5RWklTj9lbY2IFgkQ=","assets/map-CwQtpXtO.css":"Kbh+InL9weBGEPgZZ6+sG4NHJw/dB6S8KuUjErNPGik=","assets/maplibre-gl-worker-Cz3vIE41.mjs":"FFMa/tDZFu4RrjPWviVaDtgV5wX0IVz3v3QshxKQ+FA=","assets/routing-uJnRqcia.js":"vULK3DXTmh6kFAfwG48ju9zsYE5pgFJ0jRCTUWdfovs=","icons/apple-touch-icon.png":"GgvAyeTP+z2nqjpsT1BtHj+ZWMOsNLC6itn4Xo2+HPY=","icons/icon-192.png":"CvRkHTYEVYB90a8rwrybjZSDQpBV3FReGTANmVqn8KM=","icons/icon-512.png":"Qup1xlnz+vkcXjcY0f3vm4rTNSruzMHZfbj4yonhY1A=","icons/icon-maskable-512.png":"3y8sCO/Nz9pPV5/f6E8TpUWBTWPelZVbbFwKgt6dmJs=","icons/icon.svg":"lo07nu/kiN2yMjev94NR3eL2yBCxnu+Db/i1fiT3RWA=","./":"pndFRx/GzAbM/BPowb9DBayUJVNiGO3S1t0wPV+yFNQ=","manifest.webmanifest":"RUhQ4vuJ4eq2B/ZwUU2JyJgGgn73KfNKllx0p5XL7ss="},"page":"<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no\" />\n    <title>Avoriaz Map</title>\n    <meta name=\"description\" content=\"Offline 3D ski map of Avoriaz\" />\n    <meta name=\"theme-color\" content=\"#eaf1f8\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"Avoriaz Map\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"default\" />\n    <link rel=\"manifest\" href=\"./manifest.webmanifest\" />\n    <link rel=\"apple-touch-icon\" href=\"./icons/apple-touch-icon.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"./icons/icon-192.png\" />\n    <script type=\"module\" crossorigin src=\"./assets/index-Ch1-7c2_.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"./assets/index-DhRDmfA3.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"} || null;
 const scope = self.registration.scope;
 const shellPrefix = `avoriaz-shell:${scope}:`;
 const shellCache = SHELL ? shellPrefix + SHELL.version : null;
@@ -7,6 +7,8 @@ const shellUrls = new Map(SHELL?.files.map((file) => [new URL(file, scope).href,
 const packsPath = new URL('packs/', scope).pathname;
 const indexPath = new URL('index.html', scope).pathname;
 const rootPath = new URL(scope).pathname;
+const entryFiles = [...(SHELL?.page || '').matchAll(/(?:src|href)="(?:\.\/)?(assets\/[^"?#]+\.(?:js|css))"/g)]
+  .map(([, path]) => new URL(path, scope).href);
 
 async function tellPages(type) {
   const pages = await clients.matchAll({ type: 'window', includeUncontrolled: true });
@@ -95,13 +97,56 @@ self.addEventListener('message', (event) => {
 
 const MATCH = { ignoreSearch: true, ignoreVary: true };
 
+function htmlResponse(body) {
+  return new Response(body, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+
+// All standalone, including the styles. A browser can retain this worker but
+// release the saved app files when the last window closes.
+function reconnectPage() {
+  return htmlResponse(`<!doctype html><html lang="en"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Avoriaz Map</title>
+    <style>
+      body{margin:0;background:#edf4fb;color:#102b46;font:17px/1.45 system-ui,sans-serif}
+      main{max-width:23rem;margin:10vh auto;padding:24px}
+      h1{font-size:1.6rem;line-height:1.2;margin:12px 0}
+      p{color:#304c66;margin:12px 0 24px}
+      a{background:#085ebc;color:white;text-decoration:none;text-align:center;display:block;padding:16px;border-radius:16px;font-weight:650}
+    </style></head><body><main>
+    <strong>Avoriaz Map</strong><h1>Reconnect to open the map</h1>
+    <p>This phone is missing some saved files. Connect to Wi-Fi or mobile data, then try again. Keep your Home Screen icon.</p>
+    <a href="./">Try again</a></main></body></html>`);
+}
+
+async function openHome(cache) {
+  const [saved, keys] = await Promise.all([cache.match(scope, MATCH), cache.keys()]);
+  const present = new Set(keys.map(r => r.url));
+  const missing = entryFiles.filter(url => !present.has(url));
+  if (missing.length) {
+    if (self.navigator.onLine === false || !await repairFiles(cache, missing)) return reconnectPage();
+  }
+  if (saved) return saved;
+  const page = htmlResponse(SHELL.page);
+  await cache.put(scope, page.clone()).catch(() => {});
+  return page;
+}
+
 // Cache-first. The saved page always matches the saved scripts of this same version, and a launch on
 // the mountain never waits on a network that is dead or crawling while the phone still reports "online".
 // New versions arrive through the waiting worker and apply on the next launch (updateReady).
 async function navigate(request, url) {
-  const cache = await caches.open(shellCache);
   const appPage = url.pathname === rootPath || url.pathname === indexPath;
-  const saved = await cache.match(appPage ? scope : request, MATCH);
+  if (appPage && SHELL.page) {
+    try {
+      return await openHome(await caches.open(shellCache));
+    } catch {
+      // If storage itself is unavailable, still allow an online start.
+      return fetch(request).catch(reconnectPage);
+    }
+  }
+  const cache = await caches.open(shellCache);
+  const saved = await cache.match(request, MATCH);
   if (saved) return saved;
   try {
     return await fetch(request);
